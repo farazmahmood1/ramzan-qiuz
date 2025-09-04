@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <title>Ramadan Quiz</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #f4c025;
+            --background-color: #121212;
+            --card-background-color: #1E1E1E;
+            --text-color: #FFFFFF;
+            --muted-text-color: #A0A0A0;
+            --border-color: #333333;
+            --correct-color: #4CAF50;
+            --incorrect-color: #F44336;
+        }
+        body {
+            font-family: 'Manrope', 'Noto Sans', sans-serif;
+        }
+        .star-pattern {
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+        .correct-answer {
+            animation: bounce 0.5s ease-in-out;
+            background-color: rgba(76, 175, 80, 0.2);
+        }
+        .incorrect-answer {
+            animation: shake 0.5s ease-in-out;
+            background-color: rgba(244, 67, 54, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-color)] star-pattern text-[var(--text-color)]">
+    <div class="flex flex-col min-h-screen">
+        <main class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+            <div class="w-full max-w-2xl bg-[var(--card-background-color)] rounded-xl shadow-2xl p-6 sm:p-8 lg:p-12 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold tracking-tight">Mark the correct answer!</h2>
+                    <p class="text-[var(--muted-text-color)]">Test your knowledge about the holy month of Ramadan.</p>
+                    <div id="timer" class="text-lg font-bold text-[var(--primary-color)]">01:00</div>
+                </div>
+                <div class="space-y-6">
+                    <div class="space-y-6">
+                        <div id="q1-container">
+                            <label class="block text-base font-medium text-[var(--muted-text-color)] mb-2" for="q1">Question 1: The month of fasting is called...</label>
+                            <select class="form-select w-full appearance-none rounded-lg bg-[#2A2A2A] border-[var(--border-color)] focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)] focus:ring-opacity-50 h-12 px-4 text-base" id="q1">
+                                <option>Select an answer</option>
+                                <option value="Ramadan">Ramadan</option>
+                                <option value="Shawwal">Shawwal</option>
+                                <option value="Dhul Hijjah">Dhul Hijjah</option>
+                            </select>
+                        </div>
+                        <div id="q2-container">
+                            <label class="block text-base font-medium text-[var(--muted-text-color)] mb-2" for="q2">Question 2: The night of power is called...</label>
+                            <select class="form-select w-full appearance-none rounded-lg bg-[#2A2A2A] border-[var(--border-color)] focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)] focus:ring-opacity-50 h-12 px-4 text-base" id="q2">
+                                <option>Select an answer</option>
+                                <option value="Laylat al-Qadr">Laylat al-Qadr</option>
+                                <option value="Eid al-Fitr">Eid al-Fitr</option>
+                                <option value="Jumu'ah">Jumu'ah</option>
+                            </select>
+                        </div>
+                        <div id="q3-container">
+                            <label class="block text-base font-medium text-[var(--muted-text-color)] mb-2" for="q3">Question 3: The pre-dawn meal is called...</label>
+                            <select class="form-select w-full appearance-none rounded-lg bg-[#2A2A2A] border-[var(--border-color)] focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)] focus:ring-opacity-50 h-12 px-4 text-base" id="q3">
+                                <option>Select an answer</option>
+                                <option value="Sahur">Sahur</option>
+                                <option value="Iftar">Iftar</option>
+                                <option value="Fajr">Fajr</option>
+                            </select>
+                        </div>
+                        <div id="q4-container">
+                            <label class="block text-base font-medium text-[var(--muted-text-color)] mb-2" for="q4">Question 4: The evening meal to break the fast is called...</label>
+                            <select class="form-select w-full appearance-none rounded-lg bg-[#2A2A2A] border-[var(--border-color)] focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)] focus:ring-opacity-50 h-12 px-4 text-base" id="q4">
+                                <option>Select an answer</option>
+                                <option value="Iftar">Iftar</option>
+                                <option value="Sahur">Sahur</option>
+                                <option value="Maghrib">Maghrib</option>
+                            </select>
+                        </div>
+                        <div id="q5-container">
+                            <label class="block text-base font-medium text-[var(--muted-text-color)] mb-2" for="q5">Question 5: The special night prayers are called...</label>
+                            <select class="form-select w-full appearance-none rounded-lg bg-[#2A2A2A] border-[var(--border-color)] focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)] focus:ring-opacity-50 h-12 px-4 text-base" id="q5">
+                                <option>Select an answer</option>
+                                <option value="Tarawih">Tarawih</option>
+                                <option value="Tahajjud">Tahajjud</option>
+                                <option value="Witr">Witr</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-center pt-4">
+                        <button id="check-btn" class="w-full sm:w-auto flex items-center justify-center rounded-lg h-12 px-8 bg-[var(--primary-color)] text-black text-base font-bold transition-transform hover:scale-105">
+                            <span>Check Answers</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const correctAnswers = {
+            'q1': 'Ramadan',
+            'q2': 'Laylat al-Qadr',
+            'q3': 'Sahur',
+            'q4': 'Iftar',
+            'q5': 'Tarawih'
+        };
+
+        const checkButton = document.getElementById('check-btn');
+        const timerDisplay = document.getElementById('timer');
+        let timeLeft = 60;
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "00:00";
+                    checkAnswers(true);
+                    alert("Time's up! Your answers have been submitted.");
+                }
+            }, 1000);
+        }
+
+        function checkAnswers(isTimedOut = false) {
+            clearInterval(timerInterval);
+            let correctCount = 0;
+            const questionIds = ['q1', 'q2', 'q3', 'q4', 'q5'];
+            
+            questionIds.forEach(id => {
+                const selectElement = document.getElementById(id);
+                const container = document.getElementById(id + '-container');
+                const selectedAnswer = selectElement.value;
+                const correctAnswer = correctAnswers[id];
+
+                selectElement.disabled = true;
+
+                container.classList.remove('correct-answer', 'incorrect-answer');
+                if (selectedAnswer === correctAnswer) {
+                    container.classList.add('correct-answer');
+                    correctCount++;
+                } else if (selectedAnswer !== "Select an answer") {
+                    container.classList.add('incorrect-answer');
+                }
+            });
+
+            checkButton.disabled = true;
+            if (!isTimedOut) {
+                alert(`You got ${correctCount} out of 5 correct!`);
+            }
+        }
+        
+        checkButton.addEventListener('click', () => checkAnswers());
+        
+        document.addEventListener('DOMContentLoaded', startTimer);
+    </script>
+</body>
+</html>
